@@ -26,3 +26,11 @@ sort_file() {
 for path in "$DOWNLOADS"/*; do 
     [ -f "$path" ] && sort_file  "$(basename "$path")"
 done
+
+# Bevaka mappen och sortera nya filer
+
+inotifywait -m -q -e close_write -e moved_to --format "%f" "$DOWNLOADS" |
+while read -r file; do
+[ -f "$DOWNLOADS/$file" ] && sort_file "$file"
+done
+
