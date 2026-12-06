@@ -19,9 +19,10 @@ sort_file() {
     esac
 
     mkdir -p "$DOWNLOADS/$folder"
-    mv "$DOWNLOADS/$file" "$DOWNLOADS/$folder/"
-    echo "Flyttade $file till $folder"
+    mv "$DOWNLOADS/$file" "$DOWNLOADS/$folder/" &&  echo "Flyttade $file till $folder"
 }
+# Sortera filer som redan ligger i mappen
 
-# Testa funktionen
-sort_file "test.pdf"
+for path in "$DOWNLOADS"/*; do 
+    [ -f "$path" ] && sort_file  "$(basename "$path")"
+done
