@@ -8,6 +8,27 @@ dlorg är en nerladdningsorganiserare i bash-script. Den bevakar mappen "Hämtni
 - .gitignore - till för att ignorera tillfälliga filer från vim
 - README.md - Min dokumentation 
 - images - Mina screenshots till uppgifterna (0-2)
+
+Användning:
+
+inotify-tools behöver vara installerat för att dlorg ska kunna användas (se Uppgift 0).
+
+Scriptet hämtas genom att man klonar repot: 
+
+```bash
+git clone git@github.com:Yasmin-AYI/dlorg_yasmin_abdiyussuf.git
+cd dlorg_yasmin_abdiyussuf
+```
+
+Sedan kan man starta dlorg i repo-mappen: 
+
+```bash
+./dlorg
+```
+
+Då jag skapade en symbolik länk kan man istället för hela sökvägen skriva bara dlorg i vilken mapp man vill (se Uppgift 1).
+
+Under tiden dlorg körs bevakar det mappen Hämtningar och sorterar alla filer. Scriptet försätter sitt arbete tills man stoppar den med ctrl+ C. 
   
 ## Uppgift 0: Förberedelser
 
